@@ -1,0 +1,65 @@
+name: Public Sanitize Gate
+
+on:
+  workflow_call:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sanitize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+          persist-credentials: false
+
+      - name: Checkout sanitize gate script
+        uses: actions/checkout@v4
+        with:
+          repository: blockvectra/.github
+          ref: main
+          path: .sanitize-gate-tool
+          sparse-checkout: |
+            scripts/public-sanitize-check.py
+          persist-credentials: false
+        if: github.repository != 'blockvectra/.github'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run public sanitization gate
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          SCRIPT="scripts/public-sanitize-check.py"
+          if [ -f ".sanitize-gate-tool/scripts/public-sanitize-check.py" ]; then
+            SCRIPT=".sanitize-gate-tool/scripts/public-sanitize-check.py"
+          fi
+          RANGE=""
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE_SHA" ] && [ -n "$PR_HEAD_SHA" ]; then
+            if git cat-file -e "${PR_BASE_SHA}^{commit}" 2>/dev/null; then
+              RANGE="${PR_BASE_SHA}..${PR_HEAD_SHA}"
+            fi
+          elif [ "$EVENT_NAME" = "push" ]; then
+            if [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+              RANGE="${PUSH_BEFORE}..${HEAD_SHA}"
+            elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+              RANGE="HEAD~1..HEAD"
+            fi
+          fi
+          python3 "$SCRIPT" --repo . ${RANGE:+--commit-range "$RANGE"}
