@@ -1,29 +1,34 @@
 # BlockVectra
 
-Multi-chain JSON-RPC and indexed Data API for developers and AI agents.
+Benchmark-verified lowest-cost multi-chain RPC, unpruned `eth_getLogs` across 31 high-speed mainnets, full HyperCore historical data with 1–100× Replay, and AI-agent-native MCP & Python SDKs.
 
-- Website: https://blockvectra.com?ref=gh-org-profile
-- Docs: https://docs.blockvectra.com?ref=gh-org-profile
-- Supported chains: https://blockvectra.com/en/chains/?ref=gh-org-profile
-- Live status: https://blockvectra.com/en/status/?ref=gh-org-profile
-- Documentation-only MCP (Streamable HTTP): `https://docs.blockvectra.com/mcp/docs` — `search_docs` and `read_doc`, no API key.
+## Quick Links
 
-## Start with a task
+- **Website:** https://blockvectra.com?ref=gh-org-profile
+- **Docs:** https://docs.blockvectra.com?ref=gh-org-profile
+- **Console:** https://console.blockvectra.com?ref=gh-org-profile ([Get a free API key](https://blockvectra.com/get-api-key/?ref=gh-org-profile))
+- **PyPI (`blockvectra`):** https://pypi.org/project/blockvectra/
+- **npm (`@blockvectra/mcp`):** https://www.npmjs.com/package/@blockvectra/mcp
+- **Supported Chains & Live Status:** [Chains](https://blockvectra.com/en/chains/?ref=gh-org-profile) · [Status](https://blockvectra.com/en/status/?ref=gh-org-profile)
 
-- **Read Robinhood mainnet without an account:** [run the pinned keyless quickstart](https://github.com/blockvectra/agent-quickstart/releases/tag/keyless-read-2026.11.02). With Node.js >= 24.12 and Git, check the chain ID and read a block number without installing dependencies, creating a wallet or using an API key.
-- **Connect to Robinhood Chain:** [RPC setup and chain ID](https://docs.blockvectra.com/en/guides/robinhood-chain/?ref=gh-org-profile) or [compare RPC providers](https://docs.blockvectra.com/en/guides/choose-rpc-provider/?ref=gh-org-profile).
-- **Backfill event logs:** [split block ranges and resume a saved checkpoint](https://docs.blockvectra.com/en/guides/getlogs-block-range/?ref=gh-org-profile).
-- **Search documentation with an AI agent:** [connect to the documentation-only MCP endpoint](https://docs.blockvectra.com/en/guides/mcp-server/?ref=github-org-docs-1107). Search and read English or Chinese docs without an account, API key or local server.
-- **Use RPC and Data tools:** [configure the full MCP server](https://github.com/blockvectra/mcp#readme). RPC follows each chain's public policy, while indexed Data API and account tools require a key.
+## Why BlockVectra
 
-## Starter repos
+- **Lowest-cost multi-chain RPC:** Transparent compute-unit pricing designed for high-throughput indexing, analytics, trading bots, and AI agents.
+- **31 high-speed mainnets with unpruned `eth_getLogs`:** Full historical log access and archive state queries without arbitrary pruning gaps.
+- **HyperCore full history & 1–100× Replay:** Deterministic historical market-data replay at 1× to 100× speed for backtesting, strategy validation, and research.
+- **AI-agent-native tooling:** Connect via Streamable HTTP MCP (`https://docs.blockvectra.com/mcp` for full tools, `https://docs.blockvectra.com/mcp/docs` for keyless docs) or the zero-dependency Python SDK with programmatic SIWE onboarding and HTTP 402 top-up guidance.
 
-- [mcp](https://github.com/blockvectra/mcp): keyless docs and discovery; RPC follows each chain's public policy; indexed Data API and account tools require an API key
-- [skills](https://github.com/blockvectra/skills): agent skills for RPC, Data API and programmatic sign-up
-- [agent-quickstart](https://github.com/blockvectra/agent-quickstart): keyless Robinhood mainnet read; separate wallet/account onboarding and keyed Data API example
-- [multichain-viem](https://github.com/blockvectra/multichain-viem): multichain viem template
-- [data-api-js](https://github.com/blockvectra/data-api-js): TypeScript client for the Data API
-- [hyperevm-backfill](https://github.com/blockvectra/hyperevm-backfill): HyperEVM event and log backfill
-- [robinhood-stock-tokens](https://github.com/blockvectra/robinhood-stock-tokens): Robinhood Chain stock token activity dashboard
-- [robinhood-testnet-starter](https://github.com/blockvectra/robinhood-testnet-starter): Robinhood Chain Testnet starter (TypeScript + viem)
-- [evm-log-backfill-checkpoints](https://github.com/blockvectra/evm-log-backfill-checkpoints): 11 synthetic offline cases covering checkpoints, timestamp-start estimation and writer fencing, with JSONL data and dependency-free Node.js tests
+## Core Repositories
+
+- [`mcp`](https://github.com/blockvectra/mcp) — Official `@blockvectra/mcp` stdio bridge and Streamable HTTP MCP server for multi-chain EVM JSON-RPC, indexed Data API, billing tools, and docs ([npm](https://www.npmjs.com/package/@blockvectra/mcp))
+- [`blockvectra-python`](https://github.com/blockvectra/blockvectra-python) — Zero-dependency Python SDK for multi-chain JSON-RPC, Data API, SIWE onboarding, Web3.py, and AI agent toolkits ([PyPI](https://pypi.org/project/blockvectra/))
+- [`data-api-js`](https://github.com/blockvectra/data-api-js) — TypeScript client for the BlockVectra indexed Data API
+- [`skills`](https://github.com/blockvectra/skills) — Reusable AI agent skills for multi-chain RPC, Data API, and programmatic onboarding
+
+## Starters & Reference Implementations
+
+- [`agent-quickstart`](https://github.com/blockvectra/agent-quickstart) — Keyless public read quickstart plus wallet/SIWE onboarding and keyed Data API examples
+- [`multichain-viem`](https://github.com/blockvectra/multichain-viem) — Multi-chain `viem` RPC starter template
+- [`hyperevm-backfill`](https://github.com/blockvectra/hyperevm-backfill) / [`hyperevm-getlogs-backfill`](https://github.com/blockvectra/hyperevm-getlogs-backfill) — High-throughput HyperEVM event and `eth_getLogs` backfill utilities
+- [`evm-log-backfill-checkpoints`](https://github.com/blockvectra/evm-log-backfill-checkpoints) — Deterministic offline test fixtures covering log backfill checkpoints, timestamp-start estimation, and writer fencing
+- [`robinhood-stock-tokens`](https://github.com/blockvectra/robinhood-stock-tokens) / [`robinhood-testnet-starter`](https://github.com/blockvectra/robinhood-testnet-starter) — Tokenized-stock activity dashboard and TypeScript + `viem` starter
